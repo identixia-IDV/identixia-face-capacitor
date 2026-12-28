@@ -1,0 +1,34 @@
+ext {
+    capacitorVersion = rootProject.hasProperty('capacitorVersion') ? rootProject.ext.capacitorVersion : '7.4.0'
+}
+
+buildscript {
+    repositories { google(); mavenCentral() }
+    dependencies { classpath 'com.android.tools.build:gradle:8.7.3' }
+}
+
+apply plugin: 'com.android.library'
+
+// The SDK AAR ships in this plugin as a Maven repository; every project of the app resolves it from here.
+def identixiaMaven = file("maven").toURI()
+rootProject.allprojects { repositories { maven { url identixiaMaven } } }
+
+android {
+    namespace 'com.identixia.capacitor'
+    compileSdk project.hasProperty('compileSdkVersion') ? rootProject.ext.compileSdkVersion : 35
+    defaultConfig {
+        minSdkVersion 24
+        targetSdkVersion project.hasProperty('targetSdkVersion') ? rootProject.ext.targetSdkVersion : 35
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_21
+        targetCompatibility JavaVersion.VERSION_21
+    }
+}
+
+repositories { google(); mavenCentral() }
+
+dependencies {
+    implementation project(':capacitor-android')
+    api 'com.identixia:face-sdk-core:2.0.1'
+}
