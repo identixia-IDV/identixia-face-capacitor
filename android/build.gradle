@@ -30,5 +30,5 @@ repositories { google(); mavenCentral() }
 
 dependencies {
     implementation project(':capacitor-android')
-    api 'com.identixia:face-sdk-core:2.0.1'
+    api 'com.identixia:face-sdk-core:2.0.3'
 }

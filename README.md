@@ -18,7 +18,7 @@ import { IdentixiaFaceSdk } from "@identixia/capacitor-face-sdk";
 This package does not contain models. Download the edition you licensed:
 
 ```
-https://downloads.identixia.com/facesdk/2.0.1/models/
+https://downloads.identixia.com/facesdk/2.0.3/models/
 ```
 
 Ship `catalog.ixm`, the model files, `license.txt`, and `grant.json` with the app or server.
