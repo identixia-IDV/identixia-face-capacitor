@@ -1,5 +1,10 @@
 # Identixia FaceSDK for Capacitor and Ionic
 
+Capacitor plugin for face recognition and liveness detection in Ionic and hybrid Android and iOS apps.
+
+<!-- identixia-sample-links -->
+See the [Identixia Face SDK sample apps](https://github.com/identixia-IDV/identixia-face-samples) for platform examples and [release downloads](https://github.com/identixia-IDV/identixia-face-samples/releases).
+
 On-device face recognition, face detection, and liveness detection. Ionic uses this same plugin.
 
 ## Install
