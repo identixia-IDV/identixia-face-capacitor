@@ -18,7 +18,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * The native side of the hybrid workspace: installs the models packaged in the SDK AAR, writes the grant,
+ * The native side of the hybrid workspace: installs the models packaged in the app's assets, writes the grant,
  * activates license keys, and runs ix.face/1 requests on one SDK context. Calls are serialized.
  */
 public final class IdentixiaBridge {
@@ -42,6 +42,10 @@ public final class IdentixiaBridge {
             version = "0";
         }
         if (!stamp.isFile() || !version.equals(read(stamp))) {
+            String[] bundled = context.getAssets().list("identixia/models");
+            if (bundled == null || !java.util.Arrays.asList(bundled).contains("catalog.ixm")) {
+                throw new IOException("The app has no Identixia models. Bundle catalog.ixm and the licensed model files as assets/identixia/models.");
+            }
             delete(models);
             copyAssets("identixia/models", models);
             write(stamp, version);

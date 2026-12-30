@@ -13,12 +13,23 @@ npx cap sync
 import { IdentixiaFaceSdk } from "@identixia/capacitor-face-sdk";
 ```
 
+## Add the models to your app
+
+The package holds no models. Put `catalog.ixm` and the licensed `.ixm` files in the app so that they end up here:
+
+| Platform | Location in the app |
+|---|---|
+| Android | `assets/identixia/models/` (for example `android/app/src/main/assets/identixia/models/catalog.ixm`) |
+| iOS | `identixia/models/` in the app's resources (add the folder as a folder reference) |
+
+`setup` returns the model folder and fails with a clear message when the models are missing.
+
 ## Models, license, and grant
 
 This package does not contain models. Download the edition you licensed:
 
 ```
-https://downloads.identixia.com/facesdk/2.0.3/models/
+https://downloads.identixia.com/facesdk/2.0.4/models/
 ```
 
 Ship `catalog.ixm`, the model files, `license.txt`, and `grant.json` with the app or server.

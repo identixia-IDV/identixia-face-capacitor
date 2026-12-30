@@ -1,7 +1,7 @@
 import Foundation
 import IdentixiaFaceSDK
 
-/// The native side of the hybrid workspace: points the SDK at the models inside the SDK framework, writes the grant,
+/// The native side of the hybrid workspace: points the SDK at the models in the app, writes the grant,
 /// activates license keys, and runs ix.face/1 requests on one SDK context. Calls are serialized on one queue.
 public final class IdentixiaBridge {
     public static let shared = IdentixiaBridge()
@@ -13,11 +13,20 @@ public final class IdentixiaBridge {
         NSError(domain: "Identixia", code: 1, userInfo: [NSLocalizedDescriptionKey: message])
     }
 
-    /// The SDK framework carries the mobile models in its bundle.
-    public static var modelRoot: String {
+    /// The models the app bundles in identixia/models, or the ones inside an SDK framework that carries them.
+    public static func modelRoot() throws -> String {
+        if let bundled = Bundle.main.resourceURL?.appendingPathComponent("identixia/models"), hasCatalog(bundled) { return bundled.path }
         let framework = Bundle(identifier: "com.identixia.FaceSDK")?.bundleURL
             ?? Bundle.main.privateFrameworksURL!.appendingPathComponent("IdentixiaFaceSDK.framework")
-        return framework.appendingPathComponent("identixia/models").path
+        let embedded = framework.appendingPathComponent("identixia/models")
+        guard hasCatalog(embedded) else {
+            throw failure("The app has no Identixia models. Bundle catalog.ixm and the licensed model files as identixia/models in the app's resources.")
+        }
+        return embedded.path
+    }
+
+    private static func hasCatalog(_ folder: URL) -> Bool {
+        FileManager.default.fileExists(atPath: folder.appendingPathComponent("catalog.ixm").path)
     }
 
     public func setup(grant: String) throws -> [String: Any] {
@@ -26,7 +35,7 @@ public final class IdentixiaBridge {
         try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
         let grantFile = root.appendingPathComponent("grant.json")
         try Data(grant.utf8).write(to: grantFile, options: .atomic)
-        return ["modelRoot": Self.modelRoot, "grantPath": grantFile.path, "platform": "ios"]
+        return ["modelRoot": try Self.modelRoot(), "grantPath": grantFile.path, "platform": "ios"]
     }
 
     /// Activates a license key for this process; throws when the key is refused.
